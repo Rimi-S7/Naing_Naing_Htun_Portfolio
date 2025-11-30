@@ -1,0 +1,1323 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naing Naing Htun | Portfolio</title>
+   <style>
+    /* -------- Base & Colors (Sleek High-Contrast) -------- */
+    :root {
+      --bg: #0d1117; /* GitHub Dark Blue */
+      --panel: #161b22; /* Slightly Lighter Panel */
+      --panel-alt: #21262d; /* Hover/Alt Background */
+      --text: #c9d1d9; /* Light Gray Text */
+      --muted: #8b949e; /* Muted Gray */
+      --accent: #5eead4; /* Cyan/Mint - Primary Accent */
+      --accent-2: #38a169; /* Green/Teal - Secondary Accent for highlights */
+      --border: #30363d; /* Border Color */
+      --chip: #21262d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Reset font size for a less "enlarged" look */
+    p { font-size: 1rem; } 
+    h2 { font-size: 2.2rem; }
+    h3 { font-size: 1.3rem; }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .narrow { width: min(800px, 92%); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-2); text-decoration: underline; }
+
+    .muted { color: var(--muted); font-weight: 400; }
+
+    /* -------- Header (Sticky & Subtle) -------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13, 17, 23, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav a {
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      position: relative;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+    
+    .nav a.active {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav a.active::after,
+    .nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-toggle { 
+        display: none; /* Hidden on desktop */
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav { 
+          display: none; /* Hidden by default on mobile */
+      }
+      
+      .nav-toggle { 
+          display: block; /* Visible on mobile */
+      }
+      
+      /* FIX: MOBILE MENU OPEN STATE */
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Position right below the header */
+        left: 0;
+        width: 100%;
+        background: var(--panel); /* Use a darker background for contrast */
+        border-top: 1px solid var(--border);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        padding: 0;
+      }
+      
+      .nav.open a {
+        padding: 1rem 1.5rem;
+        margin: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+      }
+      
+      .nav.open a:last-child {
+        border-bottom: none;
+      }
+    }
+
+
+    /* -------- Main Content & Sections -------- */
+    .section {
+      padding: 5rem 0 3rem;
+      position: relative;
+      overflow: hidden; /* For animation purposes */
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--text);
+      font-size: 2.2rem;
+    }
+    
+    h2 span {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 5px;
+    }
+
+    /* Hero Section */
+    #hero {
+      padding: 8rem 0;
+      min-height: 90vh;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative; /* Needed for firefly effect */
+      overflow: hidden;
+      /* Add subtle background glow */
+      background: radial-gradient(circle at 50% 10%, rgba(94, 234, 212, 0.05) 0%, transparent 50%);
+    }
+
+    #hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      /* Glowing Text Effect */
+      color: var(--text);
+      animation: text-glow 2s infinite alternate;
+    }
+    
+    @keyframes text-glow {
+        0% { text-shadow: 0 0 2px rgba(94, 234, 212, 0.2), 0 0 6px rgba(94, 234, 212, 0.1); }
+        100% { text-shadow: 0 0 4px var(--accent), 0 0 7px rgba(94, 234, 212, 0.4), 0 0 30px rgba(94, 234, 212, 0.2); }
+    }
+
+
+    /* --- Profile Image Bubble Styling --- */
+    .profile-bubble-container {
+      width: clamp(180px, 30vw, 250px);
+      height: clamp(180px, 30vw, 250px);
+      margin-bottom: 2rem;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      /* Floating Bubble Effect */
+      animation: floating-bubble 6s ease-in-out infinite;
+      box-shadow: 0 0 0 8px rgba(94, 234, 212, 0.1), /* Inner Glow Ring */
+                  0 0 30px rgba(94, 234, 212, 0.5), /* Strong Outer Glow */
+                  0 0 50px rgba(0, 0, 0, 0.8) inset; /* Dark Inset for depth */
+      border: 3px solid var(--accent);
+      background: var(--panel);
+      transition: all 0.3s ease;
+    }
+
+    .profile-bubble-container:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 8px rgba(94, 234, 212, 0.2), 
+                    0 0 50px var(--accent), 
+                    0 0 70px rgba(94, 234, 212, 0.5);
+    }
+
+    .profile-bubble-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8;
+        transition: opacity 0.3s ease;
+    }
+    
+    .profile-bubble-container:hover img {
+        opacity: 1;
+    }
+    
+    @keyframes floating-bubble {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    
+    /* --- Fireflies/Glow Effect --- */
+    .firefly {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background-color: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent);
+        opacity: 0; /* Starts invisible */
+        animation: firefly-move 10s infinite linear, firefly-blink 3s infinite alternate;
+        pointer-events: none;
+        filter: blur(0.5px); /* Tiny blur */
+        z-index: 1; /* Below text and image */
+    }
+
+    /* Create multiple fireflies using multiple animation names */
+    .firefly:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; animation-duration: 8s; }
+    .firefly:nth-child(2) { top: 80%; left: 70%; animation-delay: 1s; animation-duration: 12s; }
+    .firefly:nth-child(3) { top: 30%; left: 90%; animation-delay: 2s; animation-duration: 9s; }
+    .firefly:nth-child(4) { top: 50%; left: 5%; animation-delay: 3s; animation-duration: 15s; }
+    .firefly:nth-child(5) { top: 60%; left: 40%; animation-delay: 4s; animation-duration: 10s; }
+    .firefly:nth-child(6) { top: 20%; left: 50%; animation-delay: 5s; animation-duration: 7s; }
+
+    @keyframes firefly-move {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(50vw, 5vh); }
+        50% { transform: translate(-10vw, -10vh); }
+        75% { transform: translate(30vw, 15vh); }
+        100% { transform: translate(0, 0); }
+    }
+    
+    @keyframes firefly-blink {
+        0%, 30% { opacity: 0; }
+        50% { opacity: 0.7; }
+        70%, 100% { opacity: 0; }
+    }
+
+    #hero p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+      z-index: 2; /* Ensure text is above fireflies */
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.1rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(94, 234, 212, 0.4);
+      border: 2px solid transparent;
+      z-index: 2; /* Ensure buttons are above fireflies */
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(94, 234, 212, 0.6);
+      text-decoration: none;
+    }
+    
+    .cta-btn-outline {
+        background: transparent;
+        color: var(--accent);
+        border: 2px solid var(--accent);
+        box-shadow: none;
+    }
+    
+    .cta-btn-outline:hover {
+        background: var(--accent);
+        color: var(--bg);
+        box-shadow: 0 8px 30px rgba(94, 234, 212, 0.6);
+    }
+    
+    .ml-4 { margin-left: 1rem; }
+
+    /* -------- Skills Section -------- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-item {
+      background: var(--panel);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .skill-item:hover {
+      background: var(--panel-alt);
+      border-color: var(--accent-2);
+      transform: translateY(-5px);
+    }
+
+    .skill-item h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-item i {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .skill-item p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* -------- Projects Section -------- */
+    .filter-chips {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      margin: 0.4rem;
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--panel-alt);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    #project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.4, 1.2), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      border-color: var(--accent);
+      z-index: 10;
+    }
+
+    .project-media {
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project:hover .project-media img {
+      transform: scale(1.08);
+    }
+
+    .project-content {
+      padding: 1.2rem 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-content h3 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-content p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      /* Add a subtle glass effect */
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tag i { margin-right: 4px; }
+    
+    /* Tag colors (More muted for the sleek look) */
+    .tag.sql { color: #ffaf2d; background: rgba(255, 175, 45, 0.1); }
+    .tag.excel { color: #38a169; background: rgba(56, 161, 105, 0.1); }
+    .tag.python, .tag.pandas { color: #3498db; background: rgba(52, 152, 219, 0.1); }
+    .tag.bi, .tag.dashboard, .tag.viz { color: #9b59b6; background: rgba(155, 89, 182, 0.1); }
+    .tag.cleaning, .tag.transformation { color: #e74c3c; background: rgba(231, 76, 60, 0.1); }
+    .tag.eda, .tag.analysis { color: #f39c12; background: rgba(243, 156, 18, 0.1); }
+    .tag.datamodel { color: #2ecc71; background: rgba(46, 204, 113, 0.1); }
+
+
+    /* Project Links */
+    .project-links {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-links a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+      font-weight: 500;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* -------- About Section -------- */
+    
+    #about h3 { color: var(--text); }
+
+    #about .text-content { flex: 2; }
+
+
+    #about .text-content p, #about .text-content ul {
+        font-size: 0.95rem;
+        color: var(--muted);
+    }
+
+    .experience-list { margin-top: 1rem; }
+
+    .experience-item {
+        background-color: var(--panel);
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid var(--accent);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .experience-item h4 { font-size: 1.15rem; color: var(--accent); margin-bottom: 0.25rem; }
+    .experience-item span { color: var(--muted); font-size: 0.85rem; }
+    .experience-item p { margin-top: 0.5rem; line-height: 1.4; }
+
+    @media (max-width: 900px) {
+      #about .about-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      #about .image-wrapper {
+        order: -1;
+        margin-bottom: 2rem;
+      }
+    }
+
+    /* -------- Contact Section -------- */
+    #contact {
+        padding-bottom: 5rem;
+    }
+    #contact p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    /* Prevent underline on contact buttons */
+    a.btn,
+    a.btn:hover {
+    text-decoration: none !important;
+    }
+
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 15px rgba(94, 234, 212, 0.4);
+    }
+    
+    .mr-2 { margin-right: 0.5rem; }
+
+    /* -------- Footer -------- */
+    .site-footer {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    
+    /* =======================================
+       SCROLL & INTRO ANIMATIONS
+       ======================================= */
+
+    /* 1. Preloader Screen for Intro Animation */
+    #preloader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: var(--bg);
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;
+        pointer-events: all;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--border);
+        border-top: 4px solid var(--accent);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+
+    /* 2. Base State for Scroll Elements (Hidden) */
+    .animate-on-scroll {
+      opacity: 0;
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.8, 0.6, 1.2);
+      will-change: opacity, transform;
+    }
+
+    /* 3. Global Visible State */
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateX(0);
+      transition-delay: var(--scroll-delay, 0s);
+    }
+    
+    /* 4. Specific Transitions */
+    
+    /* Slide up from bottom (Default for cards/blocks) */
+    .fade-in-up {
+      transform: translateY(20px);
+    }
+    
+    /* Text elements for Hero/Headers */
+    .fade-in-down {
+      transform: translateY(-20px);
+    }
+    
+    .slide-in-left {
+        transform: translateX(-50px);
+    }
+    
+    .slide-in-right {
+        transform: translateX(50px);
+    }
+
+    /* GO TO TOP BUTTON - FIX IMPLEMENTATION */
+    #scrollToTopBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 60;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 15px rgba(94, 234, 212, 0.5);
+        opacity: 0;
+        transform: scale(0.5);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s;
+    }
+
+    #scrollToTopBtn.show {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+    }
+
+    #scrollToTopBtn:hover {
+        background: var(--accent-2);
+        box-shadow: 0 6px 20px rgba(56, 161, 105, 0.6);
+        transform: scale(1.1);
+    }
+  </style>
+  
+  <meta name="description" content="Portfolio of Naing Naing Htun — Data Analyst specializing in SQL, Excel, Python, and BI dashboards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+</head>
+<body>
+    
+    <!-- INTRO PRELOADER ANIMATION -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Firefly elements (positioned absolutely inside #hero) -->
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top"> Naing Naing Htun <span class="muted">| Data Analyst</span></a>
+        <nav id="nav" class="nav">
+          <a href="#skills" data-section="skills">Skills</a>
+          <a href="#projects" data-section="projects">Projects</a>
+          <a href="#about" data-section="about">About</a>
+          <a href="#contact" data-section="contact">Contact</a>
+        </nav>
+        <!-- The button calls the toggleNav() function -->
+        <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION - UPDATED FOR BUBBLE & GLOW -->
+      <section id="hero" class="container">
+        
+        <!-- Profile Bubble -->
+        <div class="profile-bubble-container animate-on-scroll fade-in-up" style="--scroll-delay: 0s;">
+             <!-- Placeholder for a professional photo - using the same placeholder as the About section -->
+            <img src="img/Naing_Naing_Htun.webp" alt="Naing Naing Htun Profile" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/161b22/c9d1d9?text=Naing+Naing+Htun';">
+        </div>
+
+        <!-- Glowing Title -->
+        <h1 class="animate-on-scroll fade-in-down" style="--scroll-delay: 0.2s;">Hi, I’m Naing Naing Htun.</h1>
+        <p class="animate-on-scroll fade-in-up" style="--scroll-delay: 0.4s;">I am a skilled data analyst with expertise in SQL, Python, and business intelligence tools such as Power BI and Tableau. I specialize in converting raw data into actionable insights that support strategic decision-making. With advanced proficiency in Excel, I efficiently perform data cleaning and build modern, interactive dashboards that present information with clarity and impact. My analytical approach blends technical accuracy with thoughtful presentation, enabling effective data storytelling in complex business environments.</p>
+        <div class="animate-on-scroll fade-in-up" style="--scroll-delay: 0.6s;">
+          <a href="#projects" class="cta-btn"><i class="fas fa-project-diagram mr-2"></i>View Projects</a>
+          <a href="#contact" class="cta-btn cta-btn-outline ml-4"><i class="fas fa-envelope mr-2"></i>Get in Touch</a>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section">
+        <div class="container narrow">
+          <h2 class="animate-on-scroll fade-in-down"><span>Core Skills</span> & Expertise</h2>
+          <div class="skill-grid">
+            
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0">
+              <i class="fas fa-database"></i>
+              <h3>SQL & Data Modeling</h3>
+              <p>Expert in MySQL/PostgreSQL for complex queries, joins, window functions, and designing optimized relational schemas.</p>
+            </div>
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0.1">
+              <i class="fab fa-python"></i>
+              <h3>Python (Pandas)</h3>
+              <p>Proficient in data manipulation, cleaning, and analysis using Python libraries like Pandas, NumPy, Matplotlib, and Seaborn.</p>
+            </div>
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0.2">
+              <i class="fas fa-chart-bar"></i>
+              <h3>Business Intelligence</h3>
+              <p>Creating interactive and impactful dashboards using Power BI and Tableau for KPI tracking and data storytelling.</p>
+            </div>
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0.3">
+              <i class="fas fa-file-excel"></i>
+              <h3>Advanced Excel</h3>
+              <p>Mastery of Power Query, Pivot Tables, advanced formulas, and VBA for efficient data processing and robust reporting.</p>
+            </div>
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0.4">
+              <i class="fas fa-sync-alt"></i>
+              <h3>ETL & Automation</h3>
+              <p>Building effective Extract, Transform, Load (ETL) pipelines using SQL, Python, and Power Query to manage data flow.</p>
+            </div>
+            <div class="skill-item animate-on-scroll fade-in-up" data-delay="0.5">
+              <i class="fas fa-magnifying-glass-chart"></i>
+              <h3>EDA & Statistics</h3>
+              <p>Applying exploratory data analysis and statistical methods to identify trends, test hypotheses, and uncover key business drivers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <div class="container">
+          <h2 class="animate-on-scroll fade-in-down">Recent <span>Projects</span></h2>
+          <div class="filter-chips animate-on-scroll fade-in-up" data-delay="0">
+            <div class="chip active" onclick="filterProjects('all')" data-filter="all">All</div>
+            <div class="chip" onclick="filterProjects('excel')" data-filter="excel">Excel</div>
+            <div class="chip" onclick="filterProjects('sql')" data-filter="sql">SQL</div>
+            <div class="chip" onclick="filterProjects('bi')" data-filter="bi">BI / Dashboard</div>
+            <div class="chip" onclick="filterProjects('python')" data-filter="python">Python</div>
+          </div>
+
+          <div id="project-grid">
+
+            <!-- PROJECT 1: Superstore Analysis -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="sql cleaning datamodel transformation">
+              <div class="project-media">
+                <img src="img/super_store.webp" alt="Superstore Analysis Database Queries">
+              </div>
+              <div class="project-content">
+                <h3>Superstore Analysis</h3>
+                <p>Streamline EDA tasks, transforming, analyzing, and automating sales data insights with robust procedures and triggers.</p>
+                <div class="project-tags">
+                  <span class="tag sql"><i class="fas fa-database"></i> SQL</span>
+                  <span class="tag cleaning"><i class="fas fa-trash-restore-alt"></i> Cleaning</span>
+                  <span class="tag datamodel"><i class="fas fa-sitemap"></i> Modeling</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Sql-Hub/tree/Super_Store_Project" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 2: Student Habit And Behavior -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="excel dashboard viz analysis bi">
+              <div class="project-media">
+                <img src="img/students_photo.webp" alt="Student Mental Health Dashboard in Excel">
+              </div>
+              <div class="project-content">
+                <h3>Student Habit And Behavior</h3>
+                <p>Designed an Excel dashboard applying exploratory data analysis to visualize student mental health, academic trends, and performance metrics.</p>
+                <div class="project-tags">
+                  <span class="tag excel"><i class="fas fa-table"></i> Excel</span>
+                  <span class="tag bi"><i class="fas fa-chart-area"></i> Dashboard</span>
+                  <span class="tag eda"><i class="fas fa-search-dollar"></i> Analysis</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Excel-Hub" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 3: Sale Table Analysis -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="python pandas">
+              <div class="project-media">
+                <img src="img/sale_photo.webp" alt="Sales Table Analysis Python Output">
+              </div>
+              <div class="project-content">
+                <h3>Sale Table Analysis</h3>
+                <p>Build a complete analysis pipeline using pandas and seaborn to filter, group, reshape, and visualize data, revealing key customer and category trends.</p>
+                <div class="project-tags">
+                  <span class="tag python"><i class="fab fa-python"></i> Python</span>
+                  <span class="tag pandas"><i class="fas fa-square-poll-vertical"></i> Pandas</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Python-Hub" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 4: Concon Delivery Project -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="sql cleaning datamodel transformation">
+              <div class="project-media">
+                <img src="img/delivery_photo.webp" alt="Delivery Staff Roles SQL Analysis">
+              </div>
+              <div class="project-content">
+                <h3>Concon Delivery Project</h3>
+                <p>Built joins, filters, and aggregations to analyze staff roles, departments, and salary trends for a delivery company.</p>
+                <div class="project-tags">
+                  <span class="tag sql"><i class="fas fa-database"></i> SQL</span>
+                  <span class="tag datamodel"><i class="fas fa-sitemap"></i> Modeling</span>
+                  <span class="tag transformation"><i class="fas fa-exchange-alt"></i> Transformation</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Sql-Hub" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 5: Fruit And Vegetable Price -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="excel dashboard viz analysis bi">
+              <div class="project-media">
+                <img src="img/fruit_photo.webp" alt="Fruit and Vegetable Price Dashboard">
+              </div>
+              <div class="project-content">
+                <h3>Fruit And Vegetable Price</h3>
+                <p>Visualizes fruit and vegetable price trends by category, highlighting average, maximum, and preservation method comparisons in an Excel dashboard.</p>
+                <div class="project-tags">
+                  <span class="tag excel"><i class="fas fa-table"></i> Excel</span>
+                  <span class="tag bi"><i class="fas fa-chart-area"></i> Dashboard</span>
+                  <span class="tag eda"><i class="fas fa-search-dollar"></i> Analysis</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Excel-Hub" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 6: Coffee Shop (Python) -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="python">
+              <div class="project-media">
+                <img src="img/coffee_photo.webp" alt="Coffee Shop Order Calculation Python Script">
+              </div>
+              <div class="project-content">
+                <h3>Coffee Shop (Order Logic)</h3>
+                <p>Implements basic input driven decision logic to calculate total coffee order cost using conditional structures and user interaction simulation.</p>
+                <div class="project-tags">
+                  <span class="tag python"><i class="fab fa-python"></i> Python</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Python-Hub/tree/Rimi-S7-patch-1" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- PROJECT 7: Real Estate Project -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="excel dashboard viz analysis bi">
+              <div class="project-media">
+                <img src="img/real_estate.webp" alt="UK Real Estate Analysis Report">
+              </div>
+              <div class="project-content">
+                <h3>Real Estate Project (UK)</h3>
+                <p>Analyzes UK real estate sales using average ratios, sale and assessed values, residential types, and town level breakdowns for data driven market insights.</p>
+                <div class="project-tags">
+                  <span class="tag excel"><i class="fas fa-table"></i> Excel</span>
+                  <span class="tag bi"><i class="fas fa-chart-area"></i> Dashboard</span>
+                  <span class="tag eda"><i class="fas fa-search-dollar"></i> Analysis</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://www.kaggle.com/datasets/rimis7/real-estate-sales-dashboard" target="_blank" rel="noopener">
+                    <i class="fas fa-chart-line"></i> Kaggle
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- PROJECT 8: Healthcare Analysis -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="sql cleaning datamodel transformation">
+              <div class="project-media">
+                <img src="img/healthcare_photo.webp" alt="Healthcare Claims Database Analysis">
+              </div>
+              <div class="project-content">
+                <h3>Healthcare Analysis (Claims)</h3>
+                <p>Uncovered key healthcare insights through segmentation, filtering, exploratory queries, and trend identification to improve billing accuracy and patient care outcomes.</p>
+                <div class="project-tags">
+                  <span class="tag sql"><i class="fas fa-database"></i> SQL</span>
+                  <span class="tag datamodel"><i class="fas fa-sitemap"></i> Modeling</span>
+                  <span class="tag cleaning"><i class="fas fa-trash-restore-alt"></i> Cleaning</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Sql-Hub/tree/Healthcare-Analysis-Project" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- PROJECT 9: Employee Burnout Dashboard -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="bi dashboard viz analysis">
+              <div class="project-media">
+                <img src="img/burnout_photo.webp" alt="Employee Burnout Dashboard in Power BI">
+              </div>
+              <div class="project-content">
+                <h3>Employee Burnout Dashboard</h3>
+                <p>Summarizes employee burnout trends by visualizing key patterns across gender, stress levels, satisfaction scores, experience, job roles, and burnout counts using Power BI.</p>
+                <div class="project-tags">
+                  <span class="tag bi"><i class="fas fa-chart-pie"></i> Power BI</span>
+                  <span class="tag dashboard"><i class="fas fa-chart-area"></i> Dashboard</span>
+                  <span class="tag viz"><i class="fas fa-chart-bar"></i> Visualization</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Power-BI-Hub" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 10: Coffee Shop Sale Dashboard -->
+            <div class="project animate-on-scroll fade-in-up" data-tags="bi dashboard viz analysis">
+              <div class="project-media">
+                <img src="img/coffee_dashboard_photo.webp" alt="Coffee Shop Sales Analysis Dashboard">
+              </div>
+              <div class="project-content">
+                <h3>Coffee Shop Sale Dashboard</h3>
+                <p>Apply exploratory data analysis to uncover beverage popularity, peak sales periods, and dominant payment methods in coffee shop transactions using structured transformations in Power BI.</p>
+                <div class="project-tags">
+                  <span class="tag bi"><i class="fas fa-chart-pie"></i> Power BI</span>
+                  <span class="tag dashboard"><i class="fas fa-chart-area"></i> Dashboard</span>
+                  <span class="tag viz"><i class="fas fa-chart-bar"></i> Visualization</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/Rimi-S7/Rimi_Power-BI-Hub/tree/Coffee-Shop-Sale-Dashboard-Project" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <div class="container narrow">
+          <h2 class="animate-on-scroll fade-in-down"><span>About</span> Me</h2>
+          
+          <div class="about-content">
+            <div class="text-content animate-on-scroll slide-in-left" data-delay="0">
+              <h3>From spreadsheets to storytelling</h3>
+              <p>I’m a data analyst focused on delivering business value through exploratory analysis, KPI design, and automation. My work spans data cleaning, modeling, and visualization. I enjoy collaborating with stakeholders, defining clear problem statements, and iterating rapidly to actionable results.</p>
+              
+              <h4 class="text-xl text-accent-2 mt-6 mb-2 font-semibold">What I do</h4>
+              <ul class="list-disc ml-5 text-muted">
+                  <li>ETL with SQL & Python</li>
+                  <li>Cleaning and shaping insights with Excel</li>
+                  <li>Interactive dashboards (Excel, Power BI, Tableau)</li>
+              </ul>
+              
+              <h4 class="text-xl text-accent-2 mt-6 mb-2 font-semibold">Industries Experience</h4>
+              <ul class="list-disc ml-5 text-muted">
+                  <li>Retail & Ecommerce</li>
+                  <li>Education & Workforce</li>
+                  <li>Finance</li>
+                  <li>Healthcare</li>
+              </ul>
+
+              <h4 class="text-xl text-accent-2 mt-6 mb-2 font-semibold">Education</h4>
+              <ul class="list-disc ml-5 text-muted">
+                  <li>MySQL For Data Analytics (Analyst Builder)</li>
+                  <li>Google Data Analytics</li>
+                  <li>Specialize English In Yadanarbon University</li>
+              </ul>
+            </div>
+            <div class="image-wrapper animate-on-scroll slide-in-right" data-delay="0.1">
+            
+            </div>
+          </div>
+
+          <h3 class="animate-on-scroll fade-in-down text-2xl text-accent mt-12 mb-6 text-center">Professional Experience</h3>
+          <div class="experience-list">
+              <!-- Experience Item 1 -->
+              <div class="experience-item animate-on-scroll fade-in-up" data-delay="0">
+                  <div class="flex justify-between items-start flex-wrap">
+                      <h4 class="font-bold">Founder · Zero To Analyst Institute</h4>
+                      <span class="font-semibold">Nov 2025–Present</span>
+                  </div>
+                  <p class="muted italic mb-3">Empowering individuals and businesses through data-driven insights.</p>
+                  <p class="muted text-sm">At Zero To Analyst Institute, we deliver tailored business solutions for SMEs, retail shops, and corporate clients, including:</p>
+                  <ul class="list-disc ml-5 text-muted text-sm mt-2">
+                      <li>Practical data analysis courses to help professionals upskill.</li>
+                      <li>Business dashboard solutions for smarter decision-making.</li>
+                      <li>Group training programs tailored to strengthen business teams.</li>
+                  </ul>
+                  <p class="muted text-sm mt-3">Our mission is to bridge the gap between data and strategy, turning information into impact.</p>
+              </div>
+
+              <!-- Experience Item 2 -->
+              <div class="experience-item animate-on-scroll fade-in-up" data-delay="0.1">
+                  <div class="flex justify-between items-start flex-wrap">
+                      <h4 class="font-bold">Data Analyst · Teacher</h4>
+                      <span class="font-semibold">2024–Present</span>
+                  </div>
+                  <p class="muted text-sm">Since 2024, I have served as a data analysis instructor for children, teaching core skills in SQL and Python with pandas. I guide students in using Power BI, Tableau, and Excel for data visualization, and help them apply the Exploratory Data Analysis (EDA) process through structured, hands-on projects.</p>
+              </div>
+              
+              <!-- Experience Item 3 -->
+              <div class="experience-item animate-on-scroll fade-in-up" data-delay="0.3">
+                  <div class="flex justify-between items-start flex-wrap">
+                      <h4 class="font-bold">Business Development Specialist · (Yoma Private Co;Ltd)</h4>
+                      <span class="font-semibold">2022–2025</span>
+                  </div>
+                  <p class="muted text-sm">I worked as a Business Development Specialist at Local Bank Cooperative Company. During this time, I explored a wide range of business sectors and gained meaningful insights into different industries. I developed strong communication and leadership skills, refined my ability to manage complaints and resolve issues effectively, and handled extensive data related to payroll systems with accuracy and care.</p>
+              </div>
+
+              <!-- Experience Item 4 -->
+              <div class="experience-item animate-on-scroll fade-in-up" data-delay="0.2">
+                  <div class="flex justify-between items-start flex-wrap">
+                      <h4 class="font-bold">Teaching Resource Specialist · Dr M3 STEAM Education Center</h4>
+                      <span class="font-semibold">Sep 2022–Dec 2023</span>
+                  </div>
+                  <p class="muted text-sm">I worked as a STEAM (Science, Technology, Engineering, Arts, and Mathematics) Education Assistant Teacher, supporting both children and teachers. My role involved helping children understand STEAM concepts through engaging activities and practical learning. I also guided teachers to better understand STEAM education and how to effectively apply it in their classrooms. In addition, I assisted by providing curriculum support and resources to help teachers integrate STEAM into their teaching practices.</p>
+              </div>        
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="container narrow">
+          <h2 class="animate-on-scroll fade-in-down"><span>Let's Connect</span></h2>
+          <p class="animate-on-scroll fade-in-up" data-delay="0">You can reach me through email or LinkedIn.</p>
+          <p class="text-lg font-semibold text-accent animate-on-scroll fade-in-up" data-delay="0.1"><i class="fas fa-map-marker-alt mr-2"></i> ChanAyeTharzan Township, Mandalay, Myanmar</p>
+          <div class="contact-actions animate-on-scroll fade-in-up" data-delay="0.2">
+            <a class="btn" href="mailto:remisslancer@gmail.com" target="_blank" rel="noopener"><i class="fas fa-envelope mr-2"></i> Email</a>
+            <a class="btn" href="https://www.linkedin.com/in/naing-naing-htun-899018266" target="_blank" rel="noopener"><i class="fab fa-linkedin-in mr-2"></i> LinkedIn</a>
+            <a class="btn" href="https://github.com/Rimi-S7" target="_blank" rel="noopener"><i class="fab fa-github mr-2"></i> GitHub</a>
+            <a class="btn" href="https://www.kaggle.com/rimis7" target="_blank" rel="noopener"><i class="fas fa-chart-line mr-2"></i> Kaggle</a> 
+            <a class="btn" href="https://www.facebook.com/remiss.lancer7/" target="_blank" rel="noopener"><i class="fab fa-facebook-f mr-2"></i> Facebook</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <!-- Go To Top Button - FIX -->
+    <button id="scrollToTopBtn" aria-label="Go to top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Naing Naing Htun | Data Analyst / Business Analyst</span>
+      </div>
+    </footer>
+
+    <script>
+      const navLinks = document.querySelectorAll('.nav a');
+      const sections = document.querySelectorAll('section');
+      
+      /**
+       * Toggles mobile navigation menu open/closed.
+       */
+      function toggleNav(){ 
+        const nav=document.getElementById('nav'); 
+        nav.classList.toggle('open'); 
+      }
+
+      /**
+       * Filters projects based on the selected tag and re-applies animations.
+       * @param {string} tag - The project tag to filter by ('all', 'excel', 'sql', etc.).
+       */
+      function filterProjects(tag){
+        const chips = document.querySelectorAll('.chip');
+        chips.forEach(c => c.classList.remove('active'));
+        document.querySelector(`.chip[data-filter="${tag}"]`)?.classList.add('active');
+        
+        const cards = document.querySelectorAll('#project-grid .project');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          // 1. Remove visibility class to ensure the animation can re-run
+          card.classList.remove('is-visible'); 
+          
+          // 2. Determine visibility
+          const tags = (card.getAttribute('data-tags') || '').split(' ');
+          // Check for 'bi' which covers dashboard and viz, as requested by user's chip structure
+          const isVisible = (tag === 'all' || tags.includes(tag) || (tag === 'bi' && (tags.includes('dashboard') || tags.includes('viz'))));
+          
+          card.style.display = isVisible ? 'flex' : 'none';
+
+          // 3. If visible, re-trigger animation with a small stagger delay
+          if (isVisible) {
+            // Apply stagger delay using CSS Variable from CSS
+            card.style.setProperty('--scroll-delay', `${visibleCount * 0.1}s`);
+            
+            // Use a slight timeout to ensure the browser registers the removal
+            // of 'is-visible' before adding it back, triggering the transition.
+            setTimeout(() => card.classList.add('is-visible'), 10);
+            visibleCount++;
+          }
+        });
+      }
+
+
+      /**
+       * Sets up the Intersection Observer for scroll-in animations.
+       * This function now also handles the initial appearance of the Hero section.
+       */
+      function setupScrollAnimations() {
+        // --- Observer for general section animations (Skills, Projects, About)
+        const observer = new IntersectionObserver((entries, observer) => {
+          
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              
+              // Apply specific stagger delay from data-delay attribute for skills/experience
+              const delay = parseFloat(el.getAttribute('data-delay') || '0');
+              el.style.setProperty('--scroll-delay', `${delay}s`);
+              
+              // Add the class that triggers the CSS transition/animation
+              el.classList.add('is-visible');
+              
+              // Stop observing the element once it has appeared
+              observer.unobserve(el);
+            }
+          });
+        }, {
+          rootMargin: '0px',
+          threshold: 0.1 
+        });
+
+        // Target all elements marked for animation (including Hero elements now)
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        elements.forEach(el => observer.observe(el));
+      }
+      
+      /**
+       * Sets up Intersection Observer for active navigation link highlighting.
+       */
+      function setupNavHighlight() {
+          const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                  const id = entry.target.getAttribute('id');
+                  const link = document.querySelector(`.nav a[data-section="${id}"]`);
+
+                  if (link) {
+                      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                          navLinks.forEach(l => l.classList.remove('active'));
+                          link.classList.add('active');
+                      }
+                  }
+              });
+          }, {
+              // Highlight when the section is mostly visible (50% visibility threshold)
+              threshold: 0.5
+          });
+
+          // Observe all sections
+          sections.forEach(section => {
+              observer.observe(section);
+          });
+      }
+      
+
+      /**
+       * Handles showing/hiding the "Go to Top" button based on scroll position.
+       */
+      function handleScroll() {
+          const btn = document.getElementById('scrollToTopBtn');
+          // Show button after scrolling down 400px
+          if (window.scrollY > 400) {
+              btn.classList.add('show');
+          } else {
+              btn.classList.remove('show');
+          }
+      }
+
+      /**
+       * Scrolls the page smoothly back to the top.
+       */
+      function scrollToTop() {
+          window.scrollTo({
+              top: 0,
+              behavior: 'smooth'
+          });
+      }
+
+      /**
+       * Handles the preloader and hero intro animation.
+       * (Fast now: no forced 1s delay)
+       */
+      function runIntroAnimation() {
+          const preloader = document.getElementById('preloader');
+          preloader.classList.add('hidden');
+      }
+
+      document.addEventListener('DOMContentLoaded', ()=>{
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        runIntroAnimation();
+        setupScrollAnimations();
+        setupNavHighlight();
+        
+        // --- Attach Scroll Event Listener for the Go To Top Button ---
+        window.addEventListener('scroll', handleScroll);
+        // Initial check in case the user loads the page scrolled down
+        handleScroll();
+        // -----------------------------------------------------------
+
+        // Initial call to set up the chips animation visibility correctly
+        filterProjects('all');
+        
+        // Close menu when a link is clicked on mobile
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('nav');
+                if (nav.classList.contains('open')) {
+                    nav.classList.remove('open');
+                }
+            });
+        });
+      });
+    </script>
+</body>
+</html>
